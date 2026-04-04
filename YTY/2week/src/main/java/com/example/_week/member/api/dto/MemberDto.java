@@ -1,10 +1,12 @@
 package com.example._week.member.api.dto;
 
 import lombok.Builder;
+
 @Builder
-public class MemberDto(
+public record MemberDto(
         Long id,
         String name,
-        int age;
+        int age
 ) {
+
 }

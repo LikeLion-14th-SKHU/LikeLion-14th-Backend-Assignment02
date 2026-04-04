@@ -5,7 +5,6 @@ import com.example._week.member.domain.Member;
 import com.example._week.member.domain.repository.MemberRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.List;
 
@@ -17,10 +16,10 @@ public class MemberService {
 
     private static Long sequence = 0L;
 
-    //멤버 저장
+
     public void saveMember(MemberDto memberDto){
 
-        //빌더 패턴 사용
+
         Member member = Member.builder()
                 .id(++sequence)
                 .name(memberDto.name())
@@ -53,12 +52,12 @@ public class MemberService {
     }
 
 
-    //멤버 삭제
+
     public void deleteMemberById(Long id){
         memberRepository.deleteById(id);
     }
 
-    //dto 변환 메서드
+
     private MemberDto toMemberDto(Member member){
         return MemberDto.builder()
                 .id(member.getId())
